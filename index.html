@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospoda pod Betonem | Dačice</title>
+  <meta name="description" content="Hospoda pod Betonem – pivo Bernard, grilované speciality, živá hudba. V Kaštanech, Dačice." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0e0b07;
+      --bg2:      #161008;
+      --card:     #1d1509;
+      --amber:    #c8892a;
+      --amber-lt: #e4a94a;
+      --amber-dk: #8b5e15;
+      --cream:    #f0e8d0;
+      --muted:    #a08c6a;
+      --border:   rgba(200,137,42,.18);
+      --green:    #2e4a1a;
+      --font-h:   'Playfair Display', Georgia, serif;
+      --font-b:   'Inter', sans-serif;
+      --font-m:   'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--font-b);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILS ─── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .label {
+      font-family: var(--font-m);
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .divider { width: 48px; height: 2px; background: var(--amber); margin: 20px 0 28px; }
+    .divider.center { margin: 20px auto 28px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 0;
+      transition: background .35s, padding .35s, backdrop-filter .35s;
+    }
+    nav.scrolled {
+      background: rgba(10,7,3,.92);
+      backdrop-filter: blur(14px);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    nav .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo img {
+      height: 36px;
+      width: 36px;
+      object-fit: contain;
+      filter: invert(1);
+      transition: filter .25s;
+    }
+    nav.scrolled .nav-logo img {
+      filter: invert(1) sepia(1) saturate(3) hue-rotate(-15deg);
+    }
+    .nav-logo-text {
+      font-family: var(--font-m);
+      font-size: 12px;
+      letter-spacing: .18em;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+    .nav-logo-text span {
+      display: block;
+      font-size: 9px;
+      letter-spacing: .22em;
+      color: var(--amber);
+      opacity: .8;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-cta {
+      font-family: var(--font-m);
+      font-size: 11px;
+      letter-spacing: .12em;
+      font-weight: 700;
+      padding: 10px 22px;
+      border: 1.5px solid var(--amber);
+      color: var(--amber);
+      border-radius: 2px;
+      transition: background .2s, color .2s;
+    }
+    .nav-cta:hover { background: var(--amber); color: var(--bg); }
+
+    /* mobile hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--cream); display: block; transition: all .3s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .hero-panels {
+      position: absolute;
+      inset: 0;
+      display: flex;
+    }
+    .hero-panel {
+      flex: 1;
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-panel--pub {
+      background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80');
+      filter: brightness(.32) saturate(.55);
+    }
+    .hero-panel--wine {
+      background-image: url('https://images.unsplash.com/photo-1474722883778-792e7fb1fc54?auto=format&fit=crop&w=1200&q=80');
+      filter: brightness(.28) saturate(.6) sepia(.2);
+    }
+    .hero-seam {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(200,137,42,.5) 15%,
+        rgba(200,137,42,.8) 50%,
+        rgba(200,137,42,.5) 85%,
+        transparent 100%
+      );
+      z-index: 1;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(10,7,3,.95) 0%, rgba(10,7,3,.4) 60%, transparent 100%),
+        linear-gradient(to bottom, rgba(10,7,3,.55) 0%, rgba(10,7,3,.1) 40%, rgba(10,7,3,.5) 75%, rgba(10,7,3,.98) 100%);
+      z-index: 1;
+    }
+    .hero-logo-mark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(200px, 28vw, 360px);
+      opacity: .045;
+      filter: invert(1) sepia(1) saturate(4) hue-rotate(-10deg);
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      padding-bottom: 0;
+    }
+    .hero-content {
+      max-width: 720px;
+      padding: 0 0 52px;
+    }
+    .hero-tags {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .hero-tag {
+      font-family: var(--font-m);
+      font-size: 10px;
+      letter-spacing: .14em;
+      padding: 7px 16px;
+      background: rgba(200,137,42,.12);
+      border: 1px solid rgba(200,137,42,.35);
+      color: var(--amber);
+      border-radius: 2px;
+    }
+    .hero-tag-sep { color: var(--muted); opacity: .5; font-size: 20px; }
+    .hero-title {
+      font-family: var(--font-h);
+      font-size: clamp(52px, 9vw, 108px);
+      font-weight: 900;
+      line-height: .95;
+      color: var(--cream);
+      margin-bottom: 28px;
+    }
+    .hero-title em { font-style: italic; color: var(--amber); }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.65;
+      margin-bottom: 40px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      font-family: var(--font-m);
+      font-size: 12px;
+      letter-spacing: .14em;
+      font-weight: 700;
+      padding: 16px 34px;
+      background: var(--amber);
+      color: var(--bg);
+      border-radius: 2px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--amber-lt); transform: translateY(-1px); }
+    .btn-outline {
+      font-family: var(--font-m);
+      font-size: 12px;
+      letter-spacing: .14em;
+      font-weight: 700;
+      padding: 15px 34px;
+      border: 1.5px solid rgba(200,137,42,.45);
+      color: var(--cream);
+      border-radius: 2px;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+    .hero-strip {
+      position: relative;
+      z-index: 3;
+      background: rgba(6,4,1,.75);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+    }
+    .hero-strip-inner {
+      display: flex;
+      align-items: center;
+      padding: 18px 0;
+    }
+    .hero-strip-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 0 24px;
+    }
+    .hero-strip-item + .hero-strip-item {
+      border-left: 1px solid var(--border);
+    }
+    .hero-strip-num {
+      font-family: var(--font-h);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .hero-strip-label {
+      font-family: var(--font-m);
+      font-size: 9px;
+      letter-spacing: .18em;
+      color: var(--muted);
+    }
+
+    /* ─── TICKER ─── */
+    .ticker {
+      background: var(--amber);
+      overflow: hidden;
+      padding: 12px 0;
+    }
+    .ticker-inner {
+      display: flex;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      font-family: var(--font-m);
+      font-size: 11px;
+      letter-spacing: .18em;
+      font-weight: 700;
+      color: var(--bg);
+      padding: 0 36px;
+    }
+    .ticker-item::before { content: '✦  '; opacity: .6; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 112px 0; }
+    .section-header { margin-bottom: 64px; }
+    .section-header.center { text-align: center; }
+    .section-title {
+      font-family: var(--font-h);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--cream);
+    }
+    .section-body {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .section-body.center { margin: 0 auto; }
+
+    /* ─── O NÁS ─── */
+    #o-nas { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 2px;
+      filter: brightness(.85) saturate(.85);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 55%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 4px solid var(--bg2);
+      filter: brightness(.85) saturate(.85);
+    }
+    .about-frame {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      right: 20px;
+      bottom: 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .about-text { }
+    .about-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 44px;
+      padding-top: 44px;
+      border-top: 1px solid var(--border);
+    }
+    .about-stat-num {
+      font-family: var(--font-h);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .about-stat-label {
+      font-family: var(--font-m);
+      font-size: 10px;
+      letter-spacing: .15em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .about-quote {
+      margin-top: 36px;
+      padding: 24px;
+      background: var(--card);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 2px 2px 0;
+      font-family: var(--font-h);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--cream);
+      line-height: 1.55;
+    }
+    .about-quote cite {
+      display: block;
+      font-family: var(--font-m);
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: .15em;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* ─── NABÍDKA ─── */
+    #nabidka { background: var(--bg); }
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .offer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+    }
+    .offer-card:hover { transform: translateY(-6px); border-color: var(--amber-dk); }
+    .offer-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.75) saturate(.8);
+      transition: filter .3s;
+    }
+    .offer-card:hover .offer-card-img { filter: brightness(.9) saturate(1); }
+    .offer-card-body { padding: 28px; }
+    .offer-card-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+    .offer-card-title {
+      font-family: var(--font-h);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .offer-card-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .offer-card--link {
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .offer-card-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 18px;
+      font-family: var(--font-m);
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: var(--amber);
+      transition: gap .2s;
+    }
+    .offer-card--link:hover .offer-card-ig { gap: 12px; }
+    .offer-card-ig svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--amber);
+    }
+
+    /* ─── AKCE ─── */
+    #akce {
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+    #akce::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+    }
+    .events-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .events-list { display: flex; flex-direction: column; gap: 0; }
+    .event-item {
+      display: flex;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+      transition: padding-left .2s;
+    }
+    .event-item:hover { padding-left: 8px; }
+    .event-item:first-child { padding-top: 0; }
+    .event-date {
+      font-family: var(--font-m);
+      font-size: 11px;
+      color: var(--amber);
+      letter-spacing: .1em;
+      min-width: 80px;
+      padding-top: 3px;
+    }
+    .event-info { }
+    .event-name {
+      font-family: var(--font-h);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+    .event-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .event-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--font-m);
+      font-size: 9px;
+      letter-spacing: .15em;
+      padding: 4px 10px;
+      background: rgba(200,137,42,.12);
+      color: var(--amber);
+      border-radius: 1px;
+    }
+    .events-visual {
+      position: relative;
+    }
+    .events-visual img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 2px;
+      filter: brightness(.7) saturate(.75);
+    }
+    .events-visual-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(10,7,3,.95) 0%, transparent 100%);
+    }
+    .events-visual-text {
+      font-family: var(--font-h);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.4;
+    }
+    .events-cta {
+      margin-top: 40px;
+    }
+
+    /* ─── GALERIE ─── */
+    #galerie { background: var(--bg); padding: 112px 0 80px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 280px 280px;
+      gap: 6px;
+    }
+    .gallery-item { overflow: hidden; border-radius: 2px; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.75) saturate(.8);
+      transition: filter .35s, transform .35s;
+    }
+    .gallery-item:hover img { filter: brightness(1) saturate(1); transform: scale(1.04); }
+    .gallery-item:nth-child(1) { grid-column: span 5; }
+    .gallery-item:nth-child(2) { grid-column: span 4; }
+    .gallery-item:nth-child(3) { grid-column: span 3; }
+    .gallery-item:nth-child(4) { grid-column: span 3; }
+    .gallery-item:nth-child(5) { grid-column: span 5; }
+    .gallery-item:nth-child(6) { grid-column: span 4; }
+
+    /* ─── KONTAKT ─── */
+    #kontakt { background: var(--bg2); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-info { }
+    .contact-block { margin-bottom: 36px; }
+    .contact-block-label {
+      font-family: var(--font-m);
+      font-size: 10px;
+      letter-spacing: .2em;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+    .contact-block-value {
+      font-family: var(--font-h);
+      font-size: 20px;
+      color: var(--cream);
+      line-height: 1.4;
+    }
+    .contact-block-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .hours-table { width: 100%; margin-top: 8px; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--muted); }
+    .hours-time { color: var(--cream); font-weight: 500; }
+    .hours-time.open { color: var(--amber); }
+    .contact-note {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: rgba(200,137,42,.07);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .contact-note strong { color: var(--amber); }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-m);
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: var(--amber);
+      margin-top: 24px;
+      transition: gap .2s;
+    }
+    .social-link:hover { gap: 16px; }
+    .social-link svg { width: 18px; height: 18px; fill: var(--amber); }
+    .map-wrap {
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; filter: invert(90%) hue-rotate(180deg) brightness(.9) saturate(1.2); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080503;
+      border-top: 1px solid var(--border);
+      padding: 56px 0 40px;
+    }
+    .footer-top {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-logo-img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: invert(1) sepia(1) saturate(2.5) hue-rotate(-15deg) brightness(.95);
+      margin-bottom: 14px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .footer-tagline {
+      font-family: var(--font-h);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: .04em;
+    }
+    .footer-sub {
+      font-family: var(--font-m);
+      font-size: 10px;
+      letter-spacing: .22em;
+      color: var(--amber);
+      margin-top: 6px;
+      opacity: .7;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+      opacity: .55;
+    }
+    .footer-credit {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: .35;
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      section { padding: 80px 0; }
+      .about-grid, .events-layout, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-accent { display: none; }
+      .offer-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item { grid-column: span 1 !important; height: 200px; }
+      .gallery-item:nth-child(1) { grid-column: span 2 !important; }
+      .events-visual { display: none; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-title { font-size: clamp(44px, 12vw, 72px); }
+      .hero-stat { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .about-stats { flex-direction: column; gap: 24px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item { grid-column: span 1 !important; }
+    }
+
+    /* ─── MOBILE NAV MENU ─── */
+    .mobile-logo {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      filter: invert(1) sepia(1) saturate(3) hue-rotate(-15deg);
+      margin-bottom: 8px;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(8,5,2,.97);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-h);
+      font-size: 36px;
+      color: var(--cream);
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--amber); }
+    .mobile-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-family: var(--font-m);
+      font-size: 13px;
+      letter-spacing: .12em;
+      color: var(--muted);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <span class="mobile-close" onclick="closeMobile()">ZAVŘÍT ✕</span>
+    <img src="logo.jpg" class="mobile-logo" alt="" />
+    <a href="#o-nas" onclick="closeMobile()">O nás</a>
+    <a href="#nabidka" onclick="closeMobile()">Nabídka</a>
+    <a href="#akce" onclick="closeMobile()">Akce</a>
+    <a href="#galerie" onclick="closeMobile()">Galerie</a>
+    <a href="#kontakt" onclick="closeMobile()">Kontakt</a>
+  </div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="container">
+      <div class="inner">
+        <a href="#" class="nav-logo">
+          <img src="logo.jpg" alt="Hospoda pod Betonem" />
+          <div class="nav-logo-text">
+            POD BETONEM
+            <span>Dačice</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#o-nas">O nás</a></li>
+          <li><a href="#nabidka">Nabídka</a></li>
+          <li><a href="#akce">Akce</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <a href="#kontakt" class="nav-cta">Najdi nás</a>
+        <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-panels">
+      <div class="hero-panel hero-panel--pub"></div>
+      <div class="hero-panel hero-panel--wine"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <img src="logo.jpg" class="hero-logo-mark" alt="" />
+
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-tags">
+          <span class="hero-tag">Pivo Bernard</span>
+          <span class="hero-tag-sep">·</span>
+          <span class="hero-tag">Vinotéka Luboše Strachoty</span>
+        </div>
+        <h1 class="hero-title">
+          Hospoda<br />
+          <em>pod Betonem</em>
+        </h1>
+        <p class="hero-sub">
+          Bernard na čepu. Víno Luboše Strachoty. Grilované maso.<br />
+          Živá hudba pod kaštany. Dačice.
+        </p>
+        <div class="hero-actions">
+          <a href="#o-nas" class="btn-primary">Zjistit více</a>
+          <a href="#kontakt" class="btn-outline">Jak nás najít →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-strip">
+      <div class="container">
+        <div class="hero-strip-inner">
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">4.7 ★</span>
+            <span class="hero-strip-label">Google recenze</span>
+          </div>
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">Zlatá firma</span>
+            <span class="hero-strip-label">2023 – 2026</span>
+          </div>
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">Pá – So</span>
+            <span class="hero-strip-label">18:00 – 01:00</span>
+          </div>
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">V Kaštanech</span>
+            <span class="hero-strip-label">Dačice</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span class="ticker-item">Pivo Bernard</span>
+      <span class="ticker-item">Grilované speciality</span>
+      <span class="ticker-item">Vinotéka</span>
+      <span class="ticker-item">Živá hudba</span>
+      <span class="ticker-item">Zlatá firma 2025</span>
+      <span class="ticker-item">V Kaštanech, Dačice</span>
+      <span class="ticker-item">Pívó Bernard</span>
+      <span class="ticker-item">Grilované speciality</span>
+      <span class="ticker-item">Vinotéka</span>
+      <span class="ticker-item">Živá hudba</span>
+      <span class="ticker-item">Zlatá firma 2025</span>
+      <span class="ticker-item">V Kaštanech, Dačice</span>
+    </div>
+  </div>
+
+  <!-- O NÁS -->
+  <section id="o-nas">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <div class="about-frame"></div>
+          <img
+            class="about-img"
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
+            alt="Hospoda pod Betonem – exteriér"
+          />
+          <img
+            class="about-img-accent"
+            src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=500&q=80"
+            alt="Pivo Bernard"
+          />
+        </div>
+        <div class="about-text">
+          <p class="label">O nás</p>
+          <h2 class="section-title">Místo s duší.<br />Bez keců.</h2>
+          <div class="divider"></div>
+          <p class="section-body">
+            Hospoda pod Betonem není o trendech ani instagramovém jídle. Je to místo, kde si dáš kvalitní pivo, pořádné grilované maso a sedíš tak dlouho, dokud se ti chce.
+          </p>
+          <br />
+          <p class="section-body">
+            Venkovní posezení pod kaštany, pečlivě čepovaný Bernard a obsluha, která tě zná jménem – tak se tady pozná dobrá hospoda. 4.7 hvězdičky z 150 recenzí to jen potvrzuje.
+          </p>
+          <blockquote class="about-quote">
+            „Skvělé maso, příjemná atmosféra, personál co nezklame. Budeme se vracet."
+            <cite>— Google recenze, 5 ★</cite>
+          </blockquote>
+          <div class="about-stats">
+            <div>
+              <div class="about-stat-num">4.7★</div>
+              <div class="about-stat-label">průměr ze 150+ recenzí</div>
+            </div>
+            <div>
+              <div class="about-stat-num">4×</div>
+              <div class="about-stat-label">Zlatá firma v řadě</div>
+            </div>
+            <div>
+              <div class="about-stat-num">Pá–So</div>
+              <div class="about-stat-label">od 18:00 do 01:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NABÍDKA -->
+  <section id="nabidka">
+    <div class="container">
+      <div class="section-header center">
+        <p class="label">Co nabízíme</p>
+        <h2 class="section-title">Tři dobré důvody<br />přijít.</h2>
+        <div class="divider center"></div>
+        <p class="section-body center">Žádné zbytečnosti. Jen to, co má v hospodě být.</p>
+      </div>
+      <div class="offer-grid">
+        <!-- PIVO -->
+        <div class="offer-card">
+          <img
+            class="offer-card-img"
+            src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=80"
+            alt="Pivo Bernard"
+          />
+          <div class="offer-card-body">
+            <div class="label" style="margin-bottom:12px">Pivo</div>
+            <div class="offer-card-title">Bernard na čepu</div>
+            <p class="offer-card-text">
+              Pečlivě udržovaný Bernard – rodinný pivovar s tradicí. Správná teplota, správný tlak, správný štych. Jak má být.
+            </p>
+          </div>
+        </div>
+        <!-- GRIL -->
+        <div class="offer-card">
+          <img
+            class="offer-card-img"
+            src="https://images.unsplash.com/photo-1529694157872-4e0c0f3b238b?auto=format&fit=crop&w=800&q=80"
+            alt="Grilované speciality"
+          />
+          <div class="offer-card-body">
+            <div class="label" style="margin-bottom:12px">Gril</div>
+            <div class="offer-card-title">Grilované speciality</div>
+            <p class="offer-card-text">
+              Šťavnaté maso, steaky a grilovačky. Poctivá kuchyně bez kompromisů – hosté se vracejí právě proto.
+            </p>
+          </div>
+        </div>
+        <!-- VÍNO -->
+        <a href="https://www.instagram.com/vinoteka.dacice" target="_blank" rel="noopener" class="offer-card offer-card--link">
+          <img
+            class="offer-card-img"
+            src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80"
+            alt="Vinotéka"
+          />
+          <div class="offer-card-body">
+            <div class="label" style="margin-bottom:12px">Víno</div>
+            <div class="offer-card-title">Vinotéka</div>
+            <p class="offer-card-text">
+              Pro milovníky vína – Vinotéka Luboše Strachoty přímo na místě. Výběr vín k posezení i domů.
+            </p>
+            <div class="offer-card-ig">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+              Instagram →
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AKCE -->
+  <section id="akce">
+    <div class="container">
+      <div class="events-layout">
+        <div>
+          <div class="section-header">
+            <p class="label">Živá hudba & Akce</p>
+            <h2 class="section-title">Vždy se něco<br />děje.</h2>
+            <div class="divider"></div>
+            <p class="section-body">
+              Hospoda pod Betonem je kulturní bod Dačic. Pravidelné koncerty, neformální večery a neplánované jamování pod kaštany.
+            </p>
+          </div>
+          <div class="events-list">
+            <div class="event-item">
+              <div class="event-date">11/2025</div>
+              <div class="event-info">
+                <div class="event-name">Los Komaros</div>
+                <div class="event-desc">Latinskoamerické rytmy a dobrá nálada</div>
+                <span class="event-tag">LIVE MUSIC</span>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date">10/2024</div>
+              <div class="event-info">
+                <div class="event-name">Meadow Street</div>
+                <div class="event-desc">Indie folk pod otevřeným nebem</div>
+                <span class="event-tag">LIVE MUSIC</span>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date">04/2024</div>
+              <div class="event-info">
+                <div class="event-name">Ivan Hlas Trio</div>
+                <div class="event-desc">Intimní jazzový večer v Dačicích</div>
+                <span class="event-tag">LIVE MUSIC</span>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date">?</div>
+              <div class="event-info">
+                <div class="event-name">Příští akce</div>
+                <div class="event-desc">Sledujte nás na Facebooku – tam oznamujeme první</div>
+                <span class="event-tag">SLEDOVAT →</span>
+              </div>
+            </div>
+          </div>
+          <div class="events-cta">
+            <a href="https://www.facebook.com/p/Hospoda-pod-Betonem-61566529790476/" target="_blank" class="btn-outline">
+              Facebook stránka →
+            </a>
+          </div>
+        </div>
+        <div class="events-visual">
+          <img
+            src="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=700&q=80"
+            alt="Živá hudba v hospodě"
+          />
+          <div class="events-visual-overlay">
+            <div class="events-visual-text">
+              „Nejlepší koncerty jsou ty,<br />na které nepřijedeš za kapelou,<br />ale za hospodou."
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="galerie">
+    <div class="container">
+      <div class="section-header center" style="margin-bottom:48px">
+        <p class="label">Galerie</p>
+        <h2 class="section-title">Atmosféra</h2>
+        <div class="divider center"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1543007631-283050bb3e8c?auto=format&fit=crop&w=900&q=75" alt="Hospoda atmosféra" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=700&q=75" alt="Grilované maso" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1558030137-a56c1b004fa3?auto=format&fit=crop&w=600&q=75" alt="Steaky na grilu" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=600&q=75" alt="Pivo" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=75" alt="Venkovní posezení" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=75" alt="Víno" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">Kontakt & Otevírací doba</p>
+        <h2 class="section-title">Najdi nás</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-block">
+            <div class="contact-block-label">Adresa</div>
+            <div class="contact-block-value">V Kaštanech<br />380 01 Dačice</div>
+          </div>
+          <div class="contact-block">
+            <div class="contact-block-label">Otevírací doba</div>
+            <div class="hours-table">
+              <div class="hours-row">
+                <span class="hours-day">Pondělí – Čtvrtek</span>
+                <span class="hours-time">Zavřeno</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Pátek</span>
+                <span class="hours-time open">18:00 – 01:00</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Sobota</span>
+                <span class="hours-time open">18:00 – 01:00</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Neděle</span>
+                <span class="hours-time">Zavřeno</span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-note">
+            <strong>Skupiny nad 20 osob:</strong> Rádi domluvíme otevření i mimo běžnou dobu. Kontaktujte nás přes Facebook.
+          </div>
+          <a href="https://www.facebook.com/p/Hospoda-pod-Betonem-61566529790476/" target="_blank" class="social-link">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Hospoda pod Betonem na Facebooku
+          </a>
+        </div>
+        <div class="map-wrap">
+          <iframe
+            src="https://maps.google.com/maps?q=49.0774761,15.4301276&z=16&output=embed"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Hospoda pod Betonem – mapa"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <img src="logo.jpg" class="footer-logo-img" alt="Hospoda pod Betonem logo" />
+        <div class="footer-tagline">Hospoda pod Betonem</div>
+        <div class="footer-sub">V Kaštanech · Dačice</div>
+      </div>
+      <div class="footer-inner">
+        <div class="footer-copy">© 2025 Hospoda pod Betonem · V Kaštanech, Dačice</div>
+        <div class="footer-credit">ilustrační fotografie © Unsplash</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // NAV scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Close mobile menu
+    function closeMobile() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    // Subtle parallax on hero panels
+    const panels = document.querySelectorAll('.hero-panel');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        panels.forEach(p => p.style.transform = `translateY(${y * 0.18}px)`);
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
